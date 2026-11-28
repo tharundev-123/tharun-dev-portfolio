@@ -353,6 +353,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Reset inputs only after submission has been received by Google
     if (contactForm) contactForm.reset();
 
+    // Reset Turnstile widget for fresh verification on subsequent submissions
+    if (window.turnstile) {
+      try {
+        turnstile.reset();
+      } catch (err) {}
+    }
+
     // Show attractive success feedback card
     if (contactSuccessMsg) {
       contactSuccessMsg.classList.add('show');
@@ -414,6 +421,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e) e.preventDefault();
       showToast('⚠️ Please enter a detailed message (at least 5 characters).');
       messageInput?.focus();
+      return false;
+    }
+
+    // Cloudflare Turnstile "I am human" verification check
+    let turnstileToken = '';
+    if (window.turnstile) {
+      try {
+        turnstileToken = turnstile.getResponse();
+      } catch (err) {}
+    }
+    if (!turnstileToken) {
+      const respInput = document.querySelector('[name="cf-turnstile-response"]');
+      if (respInput && respInput.value) {
+        turnstileToken = respInput.value;
+      }
+    }
+
+    if (!turnstileToken) {
+      if (e) e.preventDefault();
+      showToast('⚠️ Please verify you are human with the checkbox.');
       return false;
     }
 

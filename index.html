@@ -85,9 +85,10 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
 
-  <!-- CDNs: Three.js for atmospheric ambient, Lucide Icons -->
+  <!-- CDNs: Three.js for atmospheric ambient, Lucide Icons, Cloudflare Turnstile -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <!-- Brutalist Luxury Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -1292,6 +1293,11 @@
                 <label for="c-message">Your Message <span class="req">*</span></label>
                 <textarea id="c-message" name="entry.982865827" class="input-brutalist" rows="5"
                   placeholder="Share opportunity or project details..." required></textarea>
+              </div>
+
+              <!-- Cloudflare Turnstile Verification -->
+              <div class="turnstile-container">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXgSTpMEqn2pdr6" data-theme="dark"></div>
               </div>
 
               <button type="submit" class="btn-brutalist btn-brutalist-lime" id="form-submit-btn">
