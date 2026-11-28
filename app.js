@@ -246,25 +246,32 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ghFollowersCount) ghFollowersCount.textContent = userData.followers || 18;
       }
 
-      const reposRes = await fetch('https://api.github.com/users/tharundev-123/repos?sort=updated&per_page=6');
+      const reposRes = await fetch('https://api.github.com/users/tharundev-123/repos?sort=updated&per_page=30');
       if (reposRes.ok) {
         const repos = await reposRes.json();
         let totalStars = 0;
         repos.forEach(r => { totalStars += r.stargazers_count || 0; });
         if (ghStarsCount) ghStarsCount.textContent = totalStars || 24;
 
-        if (pinnedContainer && repos.length > 0) {
-          pinnedContainer.innerHTML = repos.slice(0, 4).map(r => `
-            <div class="repo-brutalist-card">
+        // Exclude meta/profile/coursework repos from the curated card matrix
+        const ignored = new Set(['tharundev-123', 'tharun-dev-portfolio', 'DBMS-Lab_File', 'My_programs']);
+        const curated = repos.filter(r => !ignored.has(r.name) && !r.fork);
+
+        if (pinnedContainer && curated.length > 0) {
+          pinnedContainer.innerHTML = curated.slice(0, 6).map(r => `
+            <a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener" class="repo-brutalist-card">
               <div>
-                <h5>${escapeHtml(r.name)}</h5>
+                <div class="repo-card-head">
+                  <h5>${escapeHtml(r.name)}</h5>
+                  <span class="repo-link-arrow">&nearr;</span>
+                </div>
                 <p>${escapeHtml(r.description || 'Open source engineering repository by Tharun Dev.')}</p>
               </div>
               <div class="repo-card-foot">
                 <span>${escapeHtml(r.language || 'Python')}</span>
-                <span>⭐ ${r.stargazers_count} &bull; 🍴 ${r.forks_count}</span>
+                <span>⭐ ${r.stargazers_count || 0} &bull; 🍴 ${r.forks_count || 0}</span>
               </div>
-            </div>
+            </a>
           `).join('');
           if (window.lucide) lucide.createIcons();
         }
@@ -710,7 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const aiKnowledge = {
     "about": "Tharun Dev M C is a B.Tech Computer Science student specializing in AI & ML at Chandigarh University, Uttar Pradesh, native to Kozhikode, Kerala, India. His focus is on Python development, cloud cognitive engineering, and machine learning systems.",
-    "projects": "Tharun's principal projects include the Digital Healthcare BMI & Diet Planner and the Azure Document Intelligence UI. You can explore the project details in the Featured Projects section.",
+    "projects": "Tharun's portfolio features key systems including GlucoTwin AI (predictive glucose spikes), Azure Document Intelligence UI, FaceVision Azure (computer vision), Ghost Data Deletion Audit Agent (agentic AI), BrightLoop Subscription Billing Platform, ParcelDesk, and the Digital Healthcare BMI Engine. Explore the Featured Projects and Open Source Repositories sections to inspect live systems and code.",
     "certs": "Tharun holds Microsoft Azure Fundamentals (AZ-900), Azure AI Fundamentals (AI-900), Azure Data Fundamentals (DP-900), Microsoft Fabric Data Engineer (DP-600/DP-700), Nutanix Multicloud (MCI 6, EUC 6, MCA 6), and Univ of Pennsylvania Python accreditation.",
     "resume": "Downloading Tharun's official Curriculum Vitae (PDF). You can review his full academic record, engineering credentials, and machine learning skill set in the document.",
     "github": "Opening Tharun's GitHub profile at github.com/tharundev-123...",
