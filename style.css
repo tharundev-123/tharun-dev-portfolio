@@ -1954,7 +1954,7 @@ img {
    -------------------------------------------------------------------------- */
 .credentials-brutalist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
   gap: 2rem;
 }
 
@@ -1962,10 +1962,11 @@ img {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-grid);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.75rem;
+  align-items: center;
   transition: all var(--transition-snap);
   box-shadow: 6px 6px 0px #000;
 }
@@ -1974,6 +1975,13 @@ img {
   border-color: var(--color-lime);
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0px var(--color-lime-glow);
+}
+
+.cred-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
 .cred-top-meta {
@@ -2067,17 +2075,20 @@ img {
 }
 
 .cred-badge-embed-box {
+  width: 170px;
+  min-width: 170px;
+  height: 270px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 1.25rem 0 1.5rem 0;
-  padding: 1rem 0;
+  margin: 0;
+  padding: 0;
   background-color: var(--bg-main);
   border: 1px solid var(--border-grid);
   border-radius: var(--radius-md);
-  min-height: 290px;
   overflow: hidden;
   transition: all var(--transition-snap);
+  flex-shrink: 0;
 }
 
 .credential-slip-card:hover .cred-badge-embed-box {
@@ -2089,13 +2100,14 @@ img {
   margin: 0 auto;
   border: none !important;
   background: transparent !important;
-  max-width: 100% !important;
+  width: 150px !important;
+  height: 270px !important;
 }
 
 .cred-seal-box {
   flex-direction: column;
   text-align: center;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1rem;
 }
 
 .cred-custom-seal {
@@ -3362,7 +3374,11 @@ button[aria-busy="true"] {
 
   /* Credentials */
   .credential-slip-card {
+    grid-template-columns: 1fr;
     padding: 1.75rem 1.5rem;
+  }
+  .cred-badge-embed-box {
+    margin: 1.25rem auto 0 auto;
   }
 
   .cred-heading-title {
