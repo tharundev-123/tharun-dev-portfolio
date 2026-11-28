@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="g6-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e17"/>
+      <stop offset="100%" stop-color="#121826"/>
+    </linearGradient>
+    <linearGradient id="g6-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#g6-bg)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1a2336" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="60" x2="800" y2="60"/>
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="420" x2="800" y2="420"/>
+  </g>
+
+  <!-- Window Header -->
+  <rect x="0" y="0" width="800" height="42" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <circle cx="22" cy="21" r="5" fill="#ef4444"/>
+  <circle cx="38" cy="21" r="5" fill="#f59e0b"/>
+  <circle cx="54" cy="21" r="5" fill="#10b981"/>
+  <text x="75" y="26" fill="#8b949e" font-family="monospace" font-size="12" letter-spacing="1">BRIGHTLOOP // SUBSCRIPTION &amp; BILLING PLATFORM</text>
+  <rect x="660" y="11" width="115" height="20" rx="3" fill="#1f2937" stroke="#60a5fa" stroke-width="1"/>
+  <text x="672" y="25" fill="#60a5fa" font-family="monospace" font-size="10" font-weight="bold">● POSTGRESQL</text>
+
+  <!-- Metric Overview Cards -->
+  <g transform="translate(30, 60)">
+    <rect x="0" y="0" width="170" height="70" rx="6" fill="#111622" stroke="#243044" stroke-width="1"/>
+    <text x="16" y="24" fill="#8b949e" font-family="monospace" font-size="10">MONTHLY MRR</text>
+    <text x="16" y="54" fill="#bef264" font-family="sans-serif" font-size="22" font-weight="bold">$48,290</text>
+
+    <rect x="190" y="0" width="170" height="70" rx="6" fill="#111622" stroke="#243044" stroke-width="1"/>
+    <text x="206" y="24" fill="#8b949e" font-family="monospace" font-size="10">ACTIVE PLANS</text>
+    <text x="206" y="54" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">1,420</text>
+
+    <rect x="380" y="0" width="170" height="70" rx="6" fill="#111622" stroke="#243044" stroke-width="1"/>
+    <text x="396" y="24" fill="#8b949e" font-family="monospace" font-size="10">INVOICES PAID</text>
+    <text x="396" y="54" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">99.2%</text>
+
+    <rect x="570" y="0" width="170" height="70" rx="6" fill="#111622" stroke="#243044" stroke-width="1"/>
+    <text x="586" y="24" fill="#8b949e" font-family="monospace" font-size="10">CHURN RATE</text>
+    <text x="586" y="54" fill="#10b981" font-family="sans-serif" font-size="22" font-weight="bold">0.8%</text>
+  </g>
+
+  <!-- Revenue Bar Chart -->
+  <g transform="translate(30, 150)">
+    <rect x="0" y="0" width="450" height="230" rx="8" fill="#0d121c" stroke="#243044" stroke-width="1"/>
+    <text x="20" y="28" fill="#bef264" font-family="monospace" font-size="11" letter-spacing="1">// REVENUE RECOGNITION RUNTIME (6-MONTH)</text>
+
+    <!-- Bars -->
+    <rect x="50" y="160" width="36" height="40" rx="3" fill="#1e293b"/>
+    <rect x="115" y="135" width="36" height="65" rx="3" fill="#1e293b"/>
+    <rect x="180" y="110" width="36" height="90" rx="3" fill="#3b82f6"/>
+    <rect x="245" y="85" width="36" height="115" rx="3" fill="#3b82f6"/>
+    <rect x="310" y="65" width="36" height="135" rx="3" fill="#60a5fa"/>
+    <rect x="375" y="45" width="36" height="155" rx="3" fill="#bef264"/>
+
+    <!-- Bar Labels -->
+    <text x="58" y="215" fill="#64748b" font-family="monospace" font-size="10">MAY</text>
+    <text x="123" y="215" fill="#64748b" font-family="monospace" font-size="10">JUN</text>
+    <text x="188" y="215" fill="#64748b" font-family="monospace" font-size="10">JUL</text>
+    <text x="253" y="215" fill="#64748b" font-family="monospace" font-size="10">AUG</text>
+    <text x="318" y="215" fill="#64748b" font-family="monospace" font-size="10">SEP</text>
+    <text x="383" y="215" fill="#bef264" font-family="monospace" font-size="10" font-weight="bold">OCT</text>
+  </g>
+
+  <!-- Right Side: Recent Quotations & Invoices -->
+  <g transform="translate(500, 150)">
+    <rect x="0" y="0" width="270" height="230" rx="8" fill="#0d121c" stroke="#243044" stroke-width="1"/>
+    <text x="16" y="28" fill="#bef264" font-family="monospace" font-size="11" letter-spacing="1">// RECENT QUOTATIONS</text>
+
+    <!-- Item 1 -->
+    <g transform="translate(16, 45)">
+      <text x="0" y="14" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">Enterprise Tier &bull; Annual</text>
+      <text x="0" y="30" fill="#94a3b8" font-family="monospace" font-size="10">INV-89104 &bull; $14,400</text>
+      <rect x="175" y="4" width="60" height="18" rx="3" fill="#10b981" fill-opacity="0.2"/>
+      <text x="183" y="17" fill="#10b981" font-family="monospace" font-size="9" font-weight="bold">PAID ✓</text>
+    </g>
+    <line x1="16" y1="88" x2="254" y2="88" stroke="#1f2937"/>
+
+    <!-- Item 2 -->
+    <g transform="translate(16, 98)">
+      <text x="0" y="14" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">Pro Seat Expansion</text>
+      <text x="0" y="30" fill="#94a3b8" font-family="monospace" font-size="10">INV-89105 &bull; $3,200</text>
+      <rect x="175" y="4" width="60" height="18" rx="3" fill="#3b82f6" fill-opacity="0.2"/>
+      <text x="181" y="17" fill="#60a5fa" font-family="monospace" font-size="9" font-weight="bold">ACTIVE</text>
+    </g>
+    <line x1="16" y1="140" x2="254" y2="140" stroke="#1f2937"/>
+
+    <!-- Item 3 -->
+    <g transform="translate(16, 150)">
+      <text x="0" y="14" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">Custom Discount Matrix</text>
+      <text x="0" y="30" fill="#94a3b8" font-family="monospace" font-size="10">QTE-4402 &bull; 15% VIP</text>
+      <rect x="175" y="4" width="60" height="18" rx="3" fill="#f59e0b" fill-opacity="0.2"/>
+      <text x="178" y="17" fill="#f59e0b" font-family="monospace" font-size="9" font-weight="bold">PENDING</text>
+    </g>
+  </g>
+
+  <!-- Bottom Console -->
+  <g transform="translate(30, 400)">
+    <rect x="0" y="0" width="740" height="75" rx="6" fill="#111622" stroke="#243044" stroke-width="1"/>
+    <text x="18" y="26" fill="#bef264" font-family="monospace" font-size="11">&gt; PostgreSQL Connection Pool: 24 active sessions &bull; Latency: 1.8ms</text>
+    <text x="18" y="46" fill="#9ca3af" font-family="monospace" font-size="11">&gt; Auto-Invoice Engine: PDF generation worker dispatched via Node.js background stream</text>
+    <text x="18" y="64" fill="#60a5fa" font-family="monospace" font-size="11">&gt; Webhook Gateway: Stripe payment event [charge.successful] confirmed</text>
+  </g>
+</svg>
