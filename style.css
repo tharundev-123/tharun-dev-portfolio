@@ -2066,6 +2066,90 @@ img {
   color: var(--text-muted);
 }
 
+.cred-badge-embed-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.25rem 0 1.5rem 0;
+  padding: 1rem 0;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-md);
+  min-height: 290px;
+  overflow: hidden;
+  transition: all var(--transition-snap);
+}
+
+.credential-slip-card:hover .cred-badge-embed-box {
+  border-color: rgba(190, 242, 100, 0.4);
+}
+
+.cred-badge-embed-box iframe {
+  display: block;
+  margin: 0 auto;
+  border: none !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.cred-seal-box {
+  flex-direction: column;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.cred-custom-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cred-seal-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 2px solid var(--color-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-lime);
+  margin-bottom: 0.5rem;
+  box-shadow: 0 0 16px rgba(190, 242, 100, 0.15);
+}
+
+.cred-seal-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.cred-seal-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.cred-seal-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.cred-seal-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--color-lime);
+  border: 1px solid var(--color-lime);
+  border-radius: var(--radius-xs);
+  padding: 0.2rem 0.6rem;
+  margin-top: 0.5rem;
+  background-color: var(--bg-elevated);
+}
+
 /* --------------------------------------------------------------------------
    14. Dispatch / Contact (High-Impact Closing)
    -------------------------------------------------------------------------- */
